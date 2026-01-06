@@ -1,0 +1,390 @@
+
+
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller García - Joyería de Plata 925</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+:root{
+--oscuro:#1A1A1A;
+--plata:#C0C0C0;
+--acento:#8B4513;
+--carrito:#4682B4;
+--whatsapp:#25D366;
+}
+body{background:#F5F5F5}
+
+/* HEADER */
+header{background:var(--oscuro);color:var(--plata);text-align:center;padding:2rem}
+
+/* NAV */
+nav{background:var(--plata);text-align:center;padding:1rem;position:sticky;top:0;z-index:50}
+nav a{margin:0 1rem;color:var(--oscuro);text-decoration:none;font-weight:600}
+.cart-nav-btn{background:var(--carrito);color:white;border:none;padding:.6rem 1rem;border-radius:20px;cursor:pointer}
+
+/* HERO */
+.hero{
+height:320px;
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url("https://images.unsplash.com/photo-1611591437281-460bfbe1220a") center/cover;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center
+}
+
+.container{max-width:1200px;margin:3rem auto;padding:0 1rem}
+h2{text-align:center;margin-bottom:2rem}
+
+/* NOSOTROS */
+.about-box{
+background:white;
+padding:2rem;
+border-radius:12px;
+max-width:900px;
+margin:0 auto;
+box-shadow:0 4px 10px rgba(0,0,0,.08);
+line-height:1.7
+}
+
+/* PRODUCTOS */
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:2rem
+}
+.product-card{
+background:white;
+padding:1.5rem;
+border-radius:10px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,.1);
+transition:transform .35s ease, box-shadow .35s ease;
+overflow:hidden
+}
+.product-card:hover{
+transform:translateY(-10px);
+box-shadow:0 14px 30px rgba(0,0,0,.18)
+}
+.product-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:6px;
+margin-bottom:1rem;
+transition:transform .4s ease
+}
+.product-card:hover img{transform:scale(1.12)}
+.product-price{color:var(--acento);font-weight:bold;margin:1rem 0}
+
+/* BOTÓN AGREGAR */
+.cart-btn{
+background:var(--carrito);
+color:white;
+border:none;
+padding:.9rem;
+width:100%;
+border-radius:6px;
+cursor:pointer;
+font-size:1rem;
+transition:transform .25s ease, box-shadow .25s ease, background .25s ease
+}
+.cart-btn:hover{
+transform:scale(1.05);
+box-shadow:0 8px 18px rgba(70,130,180,.45);
+background:#3a73a8
+}
+
+/* CONTACTO */
+.contact-box{
+background:white;
+padding:2rem;
+border-radius:12px;
+max-width:600px;
+margin:0 auto;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,.08)
+}
+
+/* CARRITO */
+.cart-modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+justify-content:center;
+align-items:center;
+z-index:1000
+}
+.cart-content{
+background:white;
+padding:2rem;
+border-radius:18px;
+max-width:520px;
+width:95%
+}
+.cart-item-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #eee;
+padding:.6rem 0
+}
+.remove{
+background:#e53935;
+color:white;
+border:none;
+border-radius:6px;
+padding:.3rem .6rem;
+cursor:pointer
+}
+
+/* BOTONES CARRITO */
+.cart-actions{
+margin-top:1.5rem;
+display:flex;
+flex-direction:column;
+gap:1rem
+}
+.btn-whatsapp{
+background:#25D366;
+color:white;
+border:none;
+padding:1rem;
+border-radius:14px;
+font-size:1.1rem;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 6px 15px rgba(37,211,102,.35)
+}
+.btn-close{
+background:#fff;
+color:#333;
+border:2px solid #ddd;
+padding:.8rem;
+border-radius:12px;
+font-size:1rem;
+cursor:pointer
+}
+
+/* FOOTER */
+footer{background:var(--oscuro);color:var(--plata);text-align:center;padding:2rem}
+
+/* WHATSAPP FLOAT */
+.whatsapp-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+background:var(--whatsapp);
+color:white;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:2rem;
+text-decoration:none
+}
+
+/* MÓVIL */
+@media(max-width:768px){
+.product-grid{grid-template-columns:1fr}
+.product-card img{height:260px}
+}
+
+/* DESACTIVAR HOVER EN TÁCTIL */
+@media(hover:none){
+.product-card:hover,
+.product-card:hover img,
+.cart-btn:hover{transform:none;box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Taller García</h1>
+<p>Joyería de Plata .925 hecha a mano</p>
+<p>📍 Taxco de Alarcón, Guerrero</p>
+</header>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#nosotros">Nosotros</a>
+<a href="#coleccion">Colección</a>
+<a href="#contacto">Contacto</a>
+<button class="cart-nav-btn" onclick="toggleCart()">🛒 (<span id="cart-count">0</span>)</button>
+</nav>
+
+<section class="hero" id="inicio">
+<h2>Plata con Alma Mexicana</h2>
+<p>Tradición artesanal de Taxco</p>
+</section>
+
+<section class="container" id="nosotros">
+<h2>Nosotros</h2>
+<div class="about-box">
+<p>Somos un taller familiar de artesanos joyeros en Taxco de Alarcón, Guerrero.</p>
+<p>Cada pieza está hecha a mano en plata .925 con honestidad y tradición.</p>
+</div>
+</section>
+
+<!-- ================= COLECCIÓN ================= -->
+<section class="container" id="coleccion">
+<h2>Colección</h2>
+
+<div class="product-grid">
+
+<div class="product-card">
+<img src="img/aretes.jpeg">
+<h3>Arete plata 925 cristal y perla</h3>
+<p class="product-price">$190 MXN</p>
+<button class="cart-btn" onclick="addToCart('Arete cristal y perla',190)">Agregar</button>
+</div>
+
+<div class="product-card">
+<img src="img/COLLAR.jpeg">
+<h3>Collar plata 925 Kingman</h3>
+<p class="product-price">$3200 MXN</p>
+<button class="cart-btn" onclick="addToCart('Collar Kingman',3200)">Agregar</button>
+</div>
+
+<div class="product-card">
+<img src="img/imagen1.jpeg">
+<h3>Anillo micro perla con cristal</h3>
+<p class="product-price">$180 MXN</p>
+<button class="cart-btn" onclick="addToCart('Anillo micro perla',180)">Agregar</button>
+</div>
+
+<div class="product-card">
+<img src="img/buo.jpeg">
+<h3>Búho plata 925 rosa</h3>
+<p class="product-price">$290 MXN</p>
+<button class="cart-btn" onclick="addToCart('Búho plata',290)">Agregar</button>
+</div>
+
+<div class="product-card">
+<img src="img/virgen.jpeg">
+<h3>Virgen Guadalupe plata 925</h3>
+<p class="product-price">$500 MXN</p>
+<button class="cart-btn" onclick="addToCart('Virgen Guadalupe',500)">Agregar</button>
+</div>
+
+<div class="product-card">
+<img src="img/pulsera925.jpeg">
+<h3>Pulsera doble vista virgen</h3>
+<p class="product-price">$500 MXN</p>
+<button class="cart-btn" onclick="addToCart('Pulsera virgen',500)">Agregar</button>
+</div>
+
+<div class="product-card">
+<img src="img/arete925.jpeg">
+<h3>Arete espiral corazón</h3>
+<p class="product-price">$336 MXN</p>
+<button class="cart-btn" onclick="addToCart('Arete espiral corazón',336)">Agregar</button>
+</div>
+
+<div class="product-card">
+<img src="img/OJO.jpeg">
+<h3>Gargantilla ojo turco</h3>
+<p class="product-price">$226 MXN</p>
+<button class="cart-btn" onclick="addToCart('Ojo turco',226)">Agregar</button>
+</div>
+
+</div>
+</section>
+
+<section class="container" id="contacto">
+<h2>Contacto</h2>
+<div class="contact-box">
+<p>📞 WhatsApp y llamadas</p>
+<p><strong>56 6407 2682</strong></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Taller García</p>
+</footer>
+
+<a class="whatsapp-btn" href="https://wa.me/525664072682" target="_blank">💬</a>
+
+<!-- CARRITO -->
+<div id="cart-modal" class="cart-modal">
+<div class="cart-content">
+<h2>🛒 Tu carrito</h2>
+<div id="cart-items"></div>
+<p>Subtotal: $<span id="cart-subtotal">0</span></p>
+<p>Envío: <span id="shipping-text">$150</span></p>
+<p><strong>Total: $<span id="cart-total">0</span></strong></p>
+<div class="cart-actions">
+<button class="btn-whatsapp" onclick="sendWhatsAppOrder()">Comprar por WhatsApp</button>
+<button class="btn-close" onclick="closeCart()">Cerrar</button>
+</div>
+</div>
+</div>
+
+<script>
+let cart=[];
+const SHIPPING_COST=150;
+const FREE_FROM=1000;
+
+const cartItems=document.getElementById("cart-items");
+const cartCount=document.getElementById("cart-count");
+const cartSubtotal=document.getElementById("cart-subtotal");
+const cartTotal=document.getElementById("cart-total");
+const shippingText=document.getElementById("shipping-text");
+const cartModal=document.getElementById("cart-modal");
+
+function addToCart(name,price){
+const item=cart.find(p=>p.name===name);
+item?item.qty++:cart.push({name,price,qty:1});
+updateCart();
+}
+
+function updateCart(){
+cartItems.innerHTML="";
+let subtotal=0;
+cart.forEach((i,idx)=>{
+subtotal+=i.price*i.qty;
+cartItems.innerHTML+=`
+<div class="cart-item-row">
+<span>${i.name} x${i.qty}</span>
+<span>$${i.price*i.qty}</span>
+<button class="remove" onclick="removeItem(${idx})">X</button>
+</div>`;
+});
+let shipping=subtotal>=FREE_FROM?0:SHIPPING_COST;
+cartSubtotal.textContent=subtotal;
+shippingText.textContent=shipping===0?"GRATIS 🎉":"$"+shipping;
+cartTotal.textContent=subtotal+shipping;
+cartCount.textContent=cart.reduce((s,i)=>s+i.qty,0);
+}
+
+function removeItem(i){cart.splice(i,1);updateCart()}
+function toggleCart(){cartModal.style.display="flex"}
+function closeCart(){cartModal.style.display="none"}
+
+function sendWhatsAppOrder(){
+let msg="Hola, quiero este pedido:\n\n";
+let subtotal=0;
+cart.forEach(i=>{
+let sub=i.price*i.qty;
+subtotal+=sub;
+msg+=`• ${i.name} x${i.qty} - $${sub}\n`;
+});
+let shipping=subtotal>=FREE_FROM?0:SHIPPING_COST;
+msg+=`\nTotal: $${subtotal+shipping} MXN`;
+window.open("https://wa.me/525664072682?text="+encodeURIComponent(msg));
+}
+</script>
+
+</body>
+</html>
